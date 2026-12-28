@@ -1,0 +1,7 @@
+{
+	"required": true,
+	"package": "kz.visuals.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": ["GameRendererMixin", "FireMixin", "OutlineMixin"],
+	"injectors": { "defaultRequire": 1 }
+}
