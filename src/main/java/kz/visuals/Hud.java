@@ -18,7 +18,7 @@ public final class Hud {
 		MinecraftClient mc = MinecraftClient.getInstance();
 		if (mc.player == null || mc.options.hudHidden) return;
 
-		if (Config.info) {
+		if (Config.INFO.enabled) {
 			int ping = 0;
 			if (mc.getNetworkHandler() != null) {
 				PlayerListEntry entry = mc.getNetworkHandler().getPlayerListEntry(mc.player.getUuid());
@@ -29,7 +29,12 @@ public final class Hud {
 					mc.player.getHorizontalFacing().asString()), 4, 15, 0xFFFFFFFF);
 		}
 
-		if (Config.effects) {
+		if (Config.CLOCK.enabled) {
+			String time = java.time.LocalTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"));
+			text(ctx, mc, time, ctx.getScaledWindowWidth() - mc.textRenderer.getWidth(time) - 4, 4, 0xFFFFFFFF);
+		}
+
+		if (Config.EFFECTS.enabled) {
 			int y = 30;
 			for (StatusEffectInstance effect : mc.player.getStatusEffects()) {
 				int seconds = effect.getDuration() / 20;
@@ -41,7 +46,7 @@ public final class Hud {
 			}
 		}
 
-		if (Config.armor) {
+		if (Config.ARMOR.enabled) {
 			EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET, EquipmentSlot.MAINHAND};
 			int x = ctx.getScaledWindowWidth() - 60;
 			int y = ctx.getScaledWindowHeight() - 100;
@@ -63,7 +68,7 @@ public final class Hud {
 		wasAttacking = attacking;
 		while (!clicks.isEmpty() && now - clicks.peek() > 1000) clicks.poll();
 
-		if (Config.keys) {
+		if (Config.KEYS.enabled) {
 			int x = 4;
 			int y = ctx.getScaledWindowHeight() - 80;
 			key(ctx, mc, mc.options.forwardKey, "W", x + 22, y, 20);

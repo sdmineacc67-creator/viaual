@@ -15,7 +15,7 @@ public class FireMixin {
 	@Inject(method = "renderFireOverlay", at = @At("HEAD"))
 	private static void visuals$lower(MatrixStack matrices, VertexConsumerProvider consumers, Sprite sprite, CallbackInfo ci) {
 		matrices.push();
-		if (Config.lowFire) matrices.translate(0f, -0.3f, 0f);
+		if (Config.LOW_FIRE.enabled) matrices.translate(0f, -0.15f * (Config.LOW_FIRE.variant + 1), 0f);
 	}
 
 	@Inject(method = "renderFireOverlay", at = @At("RETURN"))

@@ -10,11 +10,12 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 public class OutlineMixin {
 	@ModifyVariable(method = "drawBlockOutline", at = @At("HEAD"), argsOnly = true, ordinal = 0)
 	private int visuals$color(int color) {
-		return Config.outline ? Config.outlineColor() : color;
+		return Config.OUTLINE.enabled ? Config.color(Config.OUTLINE) : color;
 	}
 
 	@ModifyVariable(method = "drawBlockOutline", at = @At("HEAD"), argsOnly = true, ordinal = 0)
 	private float visuals$width(float width) {
-		return Config.outline ? width * 2f : width;
+		float[] scale = {2f, 3f, 5f};
+		return Config.WIDTH.enabled ? width * scale[Config.WIDTH.variant] : width;
 	}
 }

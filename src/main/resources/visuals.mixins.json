@@ -2,6 +2,16 @@
 	"required": true,
 	"package": "kz.visuals.mixin",
 	"compatibilityLevel": "JAVA_21",
-	"client": ["GameRendererMixin", "FireMixin", "OutlineMixin"],
-	"injectors": { "defaultRequire": 1 }
+	"client": [
+		"GameRendererMixin",
+		"FireMixin",
+		"OutlineMixin",
+		"SkinMixin",
+		"MiniItemsMixin",
+		"CrosshairMixin",
+		"SimpleOptionAccessor"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
 }
